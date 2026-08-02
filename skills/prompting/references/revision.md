@@ -38,16 +38,14 @@ Self-audit gives the model a second opportunity to retrieve and apply rules. It 
 
 For material prompt-system optimization or incident repair, preserve the smallest record needed to attribute the failure and evaluate the proposed change:
 
-Field: Question
-
-Failure: What exact behavior occurred, and on how many opportunities?
-Surface: Which prompt, file, route, skill, tool, state, permission, or grader was involved?
-Configuration: Which model, harness, tools, parameters, and context ran?
-Cause: What attributes the failure to this layer rather than another?
-Proposed mechanism: Why should the change affect the observed failure?
-Counter-cost: What could over-trigger, regress, slow down, or become less safe?
-Evaluation: Which target, non-trigger, exception, regression, and adversarial cases will run?
-Falsifier: What result will cause the rule to be narrowed, removed, or moved to another layer?
+- Failure: record the exact behavior and number of opportunities.
+- Surface: identify the affected prompt, file, route, skill, tool, state, permission, or grader.
+- Configuration: record the model, harness, tools, parameters, and context.
+- Cause: state the evidence that attributes the failure to this layer rather than another.
+- Proposed mechanism: explain why the change should affect the observed failure.
+- Counter-cost: identify what could over-trigger, regress, slow down, or become less safe.
+- Evaluation: name the target, non-trigger, exception, regression, and adversarial cases that will run.
+- Falsifier: state the result that will narrow, remove, or move the rule to another layer.
 
 For a typo, verified factual correction, required interface update, or low-risk clarification, keep only the change and proportionate validation. Do not impose the full optimization record on a routine edit.
 

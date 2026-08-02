@@ -2,15 +2,13 @@
 
 Optimize minimum sufficient control, not minimum words.
 
-Distinguish the channel being compressed:
+Distinguish the channel being compressed, then preserve its required information:
 
-Channel: Main requirement
-
-Durable instructions: Preserve future decision structure and counterfactual branches
-Selected context: Preserve task-relevant facts, examples, interfaces, and state
-Intermediate work state: Preserve current identifiers, branches, uncertainty, repairs, and next action
-AI-to-AI handoff: Preserve authoritative state, deltas, evidence, blockers, and scope
-User-facing answer: Preserve the outcome, decision-changing caveats, and useful next action
+- Durable instructions: preserve future decision structure and counterfactual branches.
+- Selected context: preserve task-relevant facts, examples, interfaces, and state.
+- Intermediate work state: preserve current identifiers, branches, uncertainty, repairs, and next action.
+- AI-to-AI handoff: preserve authoritative state, deltas, evidence, blockers, and scope.
+- User-facing answer: preserve the outcome, decision-changing caveats, and useful next action.
 
 Success in one channel does not prove safe compression in another. Terse reasoning or answers do not license cryptic standing instructions.
 
@@ -49,15 +47,13 @@ Treat this split as a deployment-specific design hypothesis, not a required gram
 
 Replace narrative history with current state plus an explicit delta. Use field names rather than a private pidgin. Reconstruct clear meaning at tool, handoff, persistence, completion, and human boundaries.
 
-Classify repetition by function:
+Treat repetition according to its function:
 
-Repetition type: Treatment
-
-Duplicate proposition: Canonicalize or remove
-State refresh after displacement: Prefer one structured checkpoint
-Boundary interlock before a critical action: Keep if it protects the transition
-Repair that supersedes earlier state: Keep as an explicit delta
-Same intention without action or new evidence: Treat as a loop and stop
+- Duplicate proposition: canonicalize or remove it.
+- State refresh after displacement: prefer one structured checkpoint.
+- Boundary interlock before a critical action: keep it if it protects the transition.
+- Repair that supersedes earlier state: keep it as an explicit delta.
+- Same intention without action or new evidence: treat it as a loop and stop.
 
 When producing a shorter deployment form, preserve one complete semantic source and label the transformation honestly:
 

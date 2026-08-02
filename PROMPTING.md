@@ -242,32 +242,44 @@ Detect a repeated next action without new evidence, a tool event, or a state cha
 
 ## 6. Diagnose the failure before choosing the form
 
-Classify the need before adding text:
+Classify the need before adding text. For each observed failure, consider the listed mechanism first. The groups below aid retrieval; they do not make the failure classes mutually exclusive.
 
-Need or observed failure: First mechanism to consider
+Knowledge, selection, and judgment:
 
-Missing fact or domain knowledge: Context, reference, retrieval, or data source
-Wrong source selected: Trigger, routing description, selection policy, or taxonomy
-Genuine scope overlap: Architecture change, not another rewrite
-Ambiguous applicability: Partition, precedence, non-trigger, and fallback
-Wrong default judgment: Principle, decision criterion, short rationale, or example
-Skipped action: Event-bound prerequisite, state transition, hook, or gate
-Wrong-time action: State lock, phase transition, or capability boundary
-Repeated question or forgotten choice: Explicit state, source, lock, and reopening rule
-Generic filler under missing information: Null path: inspect, ask, mark unknown, omit, defer, or stop
-Wrong abstraction level: Named audience and target altitude
-Invalid machine structure: Strict schema, constrained output, parser, and validator
-Semantically invalid output: Domain validator, test, rubric, or independent evaluator
-Unsafe or unauthorized action: Least privilege, sandbox, confirmation, or transaction boundary
-Late-session omission: Lifecycle hydration, compact state, or harness reinjection
-Excessive activation: Narrower trigger, explicit non-trigger, or softer default
-Context overload: Selection, deduplication, progressive disclosure, or loss-aware compression
-Instruction-density failure: Measure the density curve, reconcile rules, or redesign routing and controls
-Source/render mismatch: Inspect templates, imports, parsing, role splitting, and exact rendered messages
-Parse success mistaken for task success: Score loader, parser, schema, and semantic outcomes separately
-Presentation syntax with no operational job: Remove it or run a matched rendered-input ablation
-Stale local policy: Recheck the runtime premise, then narrow or remove the policy
-Repeated attempted fix: New evidence and root-cause diagnosis, or stop
+- Missing fact or domain knowledge: use context, a reference, retrieval, or another data source.
+- Wrong source selected: adjust the trigger, routing description, selection policy, or taxonomy.
+- Genuine scope overlap: change the architecture rather than rewriting the instruction again.
+- Ambiguous applicability: define the partition, precedence, non-trigger, and fallback.
+- Wrong default judgment: use a principle, decision criterion, short rationale, or example.
+
+Execution and state:
+
+- Skipped action: use an event-bound prerequisite, state transition, hook, or gate.
+- Wrong-time action: add a state lock, phase transition, or capability boundary.
+- Repeated question or forgotten choice: record explicit state, source, lock, and reopening rule.
+
+Output and authorization:
+
+- Generic filler under missing information: define a null path that permits inspection, asking, marking unknown, omission, deferral, or stopping.
+- Wrong abstraction level: name the audience and target altitude.
+- Invalid machine structure: use a strict schema, constrained output, parser, and validator.
+- Semantically invalid output: use a domain validator, test, rubric, or independent evaluator.
+- Unsafe or unauthorized action: use least privilege, a sandbox, confirmation, or a transaction boundary.
+
+Lifecycle, activation, and load:
+
+- Late-session omission: use lifecycle hydration, a compact state record, or harness reinjection.
+- Excessive activation: narrow the trigger, define an explicit non-trigger, or use a softer default.
+- Context overload: use selection, deduplication, progressive disclosure, or loss-aware compression.
+- Instruction-density failure: measure the density curve, reconcile rules, or redesign routing and controls.
+
+Representation, validation, and maintenance:
+
+- Source/render mismatch: inspect templates, imports, parsing, role splitting, and exact rendered messages.
+- Parse success mistaken for task success: score loader, parser, schema, and semantic outcomes separately.
+- Presentation syntax with no operational job: remove it or run a matched rendered-input ablation.
+- Stale local policy: recheck the runtime premise, then narrow or remove the policy.
+- Repeated attempted fix: require new evidence and a root-cause diagnosis, or stop.
 
 Do not repair a routing failure by expanding the skill body, a permission failure by adding a warning paragraph, a state failure by rewriting one sentence, or a schema failure by asking the model to be more careful.
 
@@ -275,17 +287,15 @@ Group related symptoms before editing. A patch per symptom creates duplicate rul
 
 ## 7. Match control strength to failure cost
 
-Use a control ladder:
+Match each requirement to a suitable control:
 
-Requirement: Suitable control
-
-Goal, judgment, tone, or tradeoff: Natural-language guidance
-Auditable action or result: Named operation, artifact, decision, or state transition
-Exact structure or typed input: Schema, constrained output, parser, or typed tool
-Required order: State machine, wrapper, transaction, or precondition gate
-Access or side-effect boundary: Permission, sandbox, allowlist, or scoped credential
-Irreversible or external action: Action-specific human approval and transaction boundary
-Mandatory validation: Hook, CI rule, validator, or application gate
+- Goal, judgment, tone, or tradeoff: natural-language guidance.
+- Auditable action or result: a named operation, artifact, decision, or state transition.
+- Exact structure or typed input: a schema, constrained output, parser, or typed tool.
+- Required order: a state machine, wrapper, transaction, or precondition gate.
+- Access or side-effect boundary: a permission, sandbox, allowlist, or scoped credential.
+- Irreversible or external action: action-specific human approval and a transaction boundary.
+- Mandatory validation: a hook, CI rule, validator, or application gate.
 
 Choose the weakest control that safely meets the cost of failure. Stronger control adds latency, false refusals, and user friction. Harmless reversible work should not inherit approval rituals designed for destructive or external actions.
 
@@ -473,15 +483,13 @@ Keep an optional marked-up form only when repeated evaluation shows a stable, pr
 
 Optimize minimum sufficient control, not minimum words.
 
-Distinguish the channel being compressed:
+Distinguish the channel being compressed, then preserve its required information:
 
-Channel: Main requirement
-
-Durable instructions: Preserve future decision structure and counterfactual branches
-Selected context: Preserve task-relevant facts, examples, interfaces, and state
-Intermediate work state: Preserve current identifiers, branches, uncertainty, repairs, and next action
-AI-to-AI handoff: Preserve authoritative state, deltas, evidence, blockers, and scope
-User-facing answer: Preserve the outcome, decision-changing caveats, and useful next action
+- Durable instructions: preserve future decision structure and counterfactual branches.
+- Selected context: preserve task-relevant facts, examples, interfaces, and state.
+- Intermediate work state: preserve current identifiers, branches, uncertainty, repairs, and next action.
+- AI-to-AI handoff: preserve authoritative state, deltas, evidence, blockers, and scope.
+- User-facing answer: preserve the outcome, decision-changing caveats, and useful next action.
 
 Success in one channel does not prove safe compression in another. Terse reasoning or answers do not license cryptic standing instructions.
 
@@ -520,15 +528,13 @@ Treat this split as a deployment-specific design hypothesis, not a required gram
 
 Replace narrative history with current state plus an explicit delta. Use field names rather than a private pidgin. Reconstruct clear meaning at tool, handoff, persistence, completion, and human boundaries.
 
-Classify repetition by function:
+Treat repetition according to its function:
 
-Repetition type: Treatment
-
-Duplicate proposition: Canonicalize or remove
-State refresh after displacement: Prefer one structured checkpoint
-Boundary interlock before a critical action: Keep if it protects the transition
-Repair that supersedes earlier state: Keep as an explicit delta
-Same intention without action or new evidence: Treat as a loop and stop
+- Duplicate proposition: canonicalize or remove it.
+- State refresh after displacement: prefer one structured checkpoint.
+- Boundary interlock before a critical action: keep it if it protects the transition.
+- Repair that supersedes earlier state: keep it as an explicit delta.
+- Same intention without action or new evidence: treat it as a loop and stop.
 
 When producing a shorter deployment form, preserve one complete semantic source and label the transformation honestly:
 
@@ -752,16 +758,14 @@ Self-audit gives the model a second opportunity to retrieve and apply rules. It 
 
 For material prompt-system optimization or incident repair, preserve the smallest record needed to attribute the failure and evaluate the proposed change:
 
-Field: Question
-
-Failure: What exact behavior occurred, and on how many opportunities?
-Surface: Which prompt, file, route, skill, tool, state, permission, or grader was involved?
-Configuration: Which model, harness, tools, parameters, and context ran?
-Cause: What attributes the failure to this layer rather than another?
-Proposed mechanism: Why should the change affect the observed failure?
-Counter-cost: What could over-trigger, regress, slow down, or become less safe?
-Evaluation: Which target, non-trigger, exception, regression, and adversarial cases will run?
-Falsifier: What result will cause the rule to be narrowed, removed, or moved to another layer?
+- Failure: record the exact behavior and number of opportunities.
+- Surface: identify the affected prompt, file, route, skill, tool, state, permission, or grader.
+- Configuration: record the model, harness, tools, parameters, and context.
+- Cause: state the evidence that attributes the failure to this layer rather than another.
+- Proposed mechanism: explain why the change should affect the observed failure.
+- Counter-cost: identify what could over-trigger, regress, slow down, or become less safe.
+- Evaluation: name the target, non-trigger, exception, regression, and adversarial cases that will run.
+- Falsifier: state the result that will narrow, remove, or move the rule to another layer.
 
 For a typo, verified factual correction, required interface update, or low-risk clarification, keep only the change and proportionate validation. Do not impose the full optimization record on a routine edit.
 
