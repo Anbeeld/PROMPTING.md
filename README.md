@@ -1,10 +1,8 @@
 # Anbeeld's PROMPTING.md: AI instruction design rules
 
-A standard for designing text that an AI model is expected to act on: system and developer prompts, task prompts, repository instruction files, skills, agent profiles, tool descriptions, plans, memory and state documents, handoffs, and evaluators.
+A standard for designing text that an AI model is expected to act on: system and developer prompts, task prompts, repository instruction files, skills, agent profiles, tool descriptions, plans, memory and state documents, and more.
 
-It treats prompting as configuration engineering. A clear sentence is not enough when the wrong source can override it, two routes match the same task, a prohibition has no safe fallback, or an exact boundary is left to prose when the runtime could enforce it.
-
-The standard was developed from external research on instruction design and model behavior, together with practical examples from multiple projects.
+It treats prompting as configuration engineering. A clear sentence is not enough when the wrong source can override it, two routes match the same task, or a prohibition has no safe fallback. The standard was developed from external research on instruction design and model behavior, together with practical examples from multiple projects.
 
 ## What it does
 
@@ -13,7 +11,7 @@ The standard was developed from external research on instruction design and mode
 - Route neighboring tasks and modes with explicit overlap handling, no silent substitution, and a fallback for uncovered cases.
 - Represent durable state, decisions, unknowns, lifecycle transitions, and handoffs explicitly.
 - Match the control mechanism to the cost of failure, from natural-language guidance to schemas, permissions, validators, and human approval.
-- Write decidable rules with clear actors, triggers, actions, scope, prerequisites, exceptions, fallbacks, and stopping conditions.
+- Write decidable rules with clear actors, triggers, actions, scope, prerequisites, exceptions, and stopping conditions.
 - Manage context, instruction density, representation, and compression without assuming that shorter or more formatted text is automatically better.
 - Design tools, security boundaries, evaluation, revision, and pre-delivery audit as parts of the same prompt system.
 
@@ -27,7 +25,7 @@ One simple workflow that works well is to request the first complete draft, then
 
 ### 2. As a skill in an agent harness
 
-Use the packaged skill in [/skills/prompting](skills/prompting/) with tools that support skills: Claude Code, Codex, Cursor, OpenCode, and others.
+Use the packaged skill in [/skills/prompting](skills/prompting/) with tools that support skills: Claude Code, Codex, Cursor, OpenCode, and others. The skill loads on demand when the agent is doing writing, so it costs almost no context until needed.
 
 **Installation:** copy the complete [/skills/prompting](skills/prompting/) directory to your global skills folder:
 
