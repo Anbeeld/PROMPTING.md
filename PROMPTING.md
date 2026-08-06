@@ -4,11 +4,9 @@ Instructions for designing, writing, reviewing, and testing documents whose oper
 
 Apply this standard to system and developer prompts, task prompts, repository instructions, skills, agent profiles, tool descriptions, plans, specifications, memory and state documents, evaluators, and other AI-facing control text.
 
-Use this file as a reference standard, not as a prompt to inject wholesale into every task. Select the rules relevant to the artifact and deployment, using the surface overlays in section 20. If a system loads this standard as model input, define and test an always-available core, the routing or retrieval path for conditional sections, and the exact rendered content rather than assuming the complete file works as one prompt.
+Select the rules relevant to the artifact and deployment, using the surface overlays in section 20.
 
-Do not apply it mechanically to ordinary reader-facing prose. Follow the current specification of the target product for syntax, loading, precedence, tools, and runtime behavior.
-
-Evidence status: This standard synthesizes graded research but has not itself been behaviorally validated as a deployed instruction artifact. Its system-level rules carry broader support than its conditional techniques; exact wording and transfer remain configuration-specific.
+Do not apply this standard mechanically to ordinary reader-facing prose. Follow the current specification of the target product for syntax, loading, precedence, tools, and runtime behavior.
 
 Evaluate each deployed artifact in its target configuration.
 
@@ -35,9 +33,9 @@ Use these semantic classes:
 - Default: applies unless its named exception or an authorized higher-priority instruction overrides it. Use `Default:`, `by default`, `default to`, or `prefer`, and state the escape condition.
 - Guideline: informs judgment without binding every case. Use `Guideline:`, `should`, `consider`, `may`, or `can`, and keep the relevant tradeoff visible.
 - Runtime fact: records a verified mechanism from which policy follows. Use `Runtime fact:` when the statement could be mistaken for policy, and keep its product, harness, scope, or version next to it.
-- Exposition: supplies rationale or an example without creating an action. Use `Rationale:`, `Example:`, or `Evidence status:` when the role is not clear from structure.
+- Exposition: supplies rationale or an example without creating an action. Use `Rationale:` or `Example:` when the role is not clear from structure.
 
-`When`, `if`, `unless`, and equivalent conditions limit whichever class follows. If two reasonable readers could assign different force to a statement, add the semantic label instead of relying on tone or emphasis. Invariant: Do not present a hypothesis as an established result until evidence meets its explicit promotion criterion. These classes describe intended force, not evidence that a model will comply. They also govern this standard's own statements: its directives are requirements unless labeled otherwise, and the Priorities section resolves conflicts among them.
+`When`, `if`, `unless`, and equivalent conditions limit whichever class follows. If two reasonable readers could assign different force to a statement, add the semantic label instead of relying on tone or emphasis. Invariant: Do not present a hypothesis as an established result until evidence meets its explicit promotion criterion. These classes also govern this standard's own statements: its directives are requirements unless labeled otherwise, and the Priorities section resolves conflicts among them.
 
 ## Core rule
 
@@ -127,7 +125,7 @@ Authority and decision ownership are different:
 - the user owns preferences and authorized tradeoffs;
 - the runtime owns decisions enforced by permissions, schemas, hooks, and validators.
 
-Do not replace assigned domain judgment with an empty menu. The following is a candidate decision-ownership pattern, not a universal interaction rule:
+Do not replace assigned domain judgment with an empty menu. Use the following decision-ownership pattern where it applies:
 
 ```text
 recommend -> explain the practical consequence -> request preference or approval
@@ -441,7 +439,7 @@ Surface formatting does not cure instruction overload. A cleaner rendering can i
 
 ## 12. Separate information structure from presentation syntax
 
-Apply this section to input the model receives. Do not transfer it mechanically to the format of the model's answer, literal task data, or a source file whose loader requires particular syntax. An authoring or reference artifact may use richer markup for human navigation. That is a source format choice, not evidence that the same markers improve the rendered model input.
+Apply this section to input the model receives. Do not transfer it mechanically to the format of the model's answer, literal task data, or a source file whose loader requires particular syntax. Richer markup in an authoring or reference source is a format choice; warrant it separately for any markup that reaches the model.
 
 Use semantic plain text as the portable baseline for AI-facing prose: short descriptive labels, stable line boundaries, one independent rule or record per line, and only the syntax that carries a real relation or satisfies an interface.
 
@@ -524,7 +522,7 @@ For long sessions, compaction, or handoffs with observed state-displacement fail
 - Control plane: durable authority, scope, modality, gates, success, fallback, and safety. Keep it explicit and self-contained.
 - Work plane: current facts, artifacts, branches, deltas, evidence, blockers, and next action. Compress it more aggressively with stable fields and exact identifiers.
 
-Treat this split as a deployment-specific design hypothesis, not a required grammar for ordinary prompts or short tasks.
+Do not apply this split to ordinary prompts or short tasks.
 
 Replace narrative history with current state plus an explicit delta. Use field names rather than a private pidgin. Reconstruct clear meaning at tool, handoff, persistence, completion, and human boundaries.
 
@@ -843,7 +841,7 @@ Define what counts as a finding and allow an empty finding set. Require output e
 
 Audit the completed instruction against every applicable item.
 
-Apply this audit to this standard when revising it. After a representation change, rerun Input representation against the complete artifact, not only the edited passage.
+After a representation change, rerun Input representation against the complete artifact, not only the edited passage.
 
 ### Purpose and scope
 

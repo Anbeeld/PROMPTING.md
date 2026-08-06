@@ -43,7 +43,7 @@ For long sessions, compaction, or handoffs with observed state-displacement fail
 - Control plane: durable authority, scope, modality, gates, success, fallback, and safety. Keep it explicit and self-contained.
 - Work plane: current facts, artifacts, branches, deltas, evidence, blockers, and next action. Compress it more aggressively with stable fields and exact identifiers.
 
-Treat this split as a deployment-specific design hypothesis, not a required grammar for ordinary prompts or short tasks.
+Do not apply this split to ordinary prompts or short tasks.
 
 Replace narrative history with current state plus an explicit delta. Use field names rather than a private pidgin. Reconstruct clear meaning at tool, handoff, persistence, completion, and human boundaries.
 

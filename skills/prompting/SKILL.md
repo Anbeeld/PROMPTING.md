@@ -4,7 +4,7 @@ description: "Design, write, review, audit, debug, revise, compress, or test AI-
 license: MIT
 metadata:
   author: Anbeeld
-  version: '1.0.1'
+  version: '1.0.2'
 ---
 
 # PROMPTING.md ruleset
@@ -13,11 +13,9 @@ Instructions for designing, writing, reviewing, and testing documents whose oper
 
 Apply this standard to system and developer prompts, task prompts, repository instructions, skills, agent profiles, tool descriptions, plans, specifications, memory and state documents, evaluators, and other AI-facing control text.
 
-Use this file as a reference standard, not as a prompt to inject wholesale into every task. Select the rules relevant to the artifact and deployment, using the surface overlays in section 20. If a system loads this standard as model input, define and test an always-available core, the routing or retrieval path for conditional sections, and the exact rendered content rather than assuming the complete file works as one prompt.
+Select the rules relevant to the artifact and deployment, using the surface overlays in section 20.
 
-Do not apply it mechanically to ordinary reader-facing prose. Follow the current specification of the target product for syntax, loading, precedence, tools, and runtime behavior.
-
-Evidence status: This standard synthesizes graded research but has not itself been behaviorally validated as a deployed instruction artifact. Its system-level rules carry broader support than its conditional techniques; exact wording and transfer remain configuration-specific.
+Do not apply this standard mechanically to ordinary reader-facing prose. Follow the current specification of the target product for syntax, loading, precedence, tools, and runtime behavior.
 
 Evaluate each deployed artifact in its target configuration.
 
@@ -44,9 +42,9 @@ Use these semantic classes:
 - Default: applies unless its named exception or an authorized higher-priority instruction overrides it. Use `Default:`, `by default`, `default to`, or `prefer`, and state the escape condition.
 - Guideline: informs judgment without binding every case. Use `Guideline:`, `should`, `consider`, `may`, or `can`, and keep the relevant tradeoff visible.
 - Runtime fact: records a verified mechanism from which policy follows. Use `Runtime fact:` when the statement could be mistaken for policy, and keep its product, harness, scope, or version next to it.
-- Exposition: supplies rationale or an example without creating an action. Use `Rationale:`, `Example:`, or `Evidence status:` when the role is not clear from structure.
+- Exposition: supplies rationale or an example without creating an action. Use `Rationale:` or `Example:` when the role is not clear from structure.
 
-`When`, `if`, `unless`, and equivalent conditions limit whichever class follows. If two reasonable readers could assign different force to a statement, add the semantic label instead of relying on tone or emphasis. Invariant: Do not present a hypothesis as an established result until evidence meets its explicit promotion criterion. These classes describe intended force, not evidence that a model will comply. They also govern this standard's own statements: its directives are requirements unless labeled otherwise, and the Priorities section resolves conflicts among them.
+`When`, `if`, `unless`, and equivalent conditions limit whichever class follows. If two reasonable readers could assign different force to a statement, add the semantic label instead of relying on tone or emphasis. Invariant: Do not present a hypothesis as an established result until evidence meets its explicit promotion criterion. These classes also govern this standard's own statements: its directives are requirements unless labeled otherwise, and the Priorities section resolves conflicts among them.
 
 ## Core rule
 
@@ -314,7 +312,7 @@ Define what counts as a finding and allow an empty finding set. Require output e
 
 Audit the completed instruction against every applicable item.
 
-Apply this audit to this standard when revising it. After a representation change, rerun Input representation against the complete artifact, not only the edited passage.
+After a representation change, rerun Input representation against the complete artifact, not only the edited passage.
 
 ### Purpose and scope
 

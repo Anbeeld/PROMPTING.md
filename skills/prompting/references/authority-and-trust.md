@@ -13,7 +13,7 @@ Authority and decision ownership are different:
 - the user owns preferences and authorized tradeoffs;
 - the runtime owns decisions enforced by permissions, schemas, hooks, and validators.
 
-Do not replace assigned domain judgment with an empty menu. The following is a candidate decision-ownership pattern, not a universal interaction rule:
+Do not replace assigned domain judgment with an empty menu. Use the following decision-ownership pattern where it applies:
 
 ```text
 recommend -> explain the practical consequence -> request preference or approval

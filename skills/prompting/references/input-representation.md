@@ -1,6 +1,6 @@
 ## 12. Separate information structure from presentation syntax
 
-Apply this section to input the model receives. Do not transfer it mechanically to the format of the model's answer, literal task data, or a source file whose loader requires particular syntax. An authoring or reference artifact may use richer markup for human navigation. That is a source format choice, not evidence that the same markers improve the rendered model input.
+Apply this section to input the model receives. Do not transfer it mechanically to the format of the model's answer, literal task data, or a source file whose loader requires particular syntax. Richer markup in an authoring or reference source is a format choice; warrant it separately for any markup that reaches the model.
 
 Use semantic plain text as the portable baseline for AI-facing prose: short descriptive labels, stable line boundaries, one independent rule or record per line, and only the syntax that carries a real relation or satisfies an interface.
 
