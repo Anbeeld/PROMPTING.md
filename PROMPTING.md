@@ -82,9 +82,34 @@ If the artifact must work in more than one harness, separate:
 
 Do not force one file format or local runtime policy into every deployment. A rule derived from a blocking tool call, automatic skill loader, path-scoped file, or particular permission model remains bound to that premise.
 
-Ask for missing information only when it would materially change behavior, compatibility, authority, persistence, security, or evaluation. Otherwise state a low-risk assumption and produce the smallest reversible draft.
+### Resolve material user intent before design
+
+After initial evidence gathering and before defining the behavioral contract, drafting an instruction, or writing a plan or specification, run an intent checkpoint. Determine whether authoritative user statements and available evidence establish a coherent objective, scope, user-visible behavior, non-goals, constraints, acceptance criteria, and authorized tradeoffs at the altitude required by the requested artifact. If ambiguity prevents useful investigation or affects authority, authorization, or safety, clarify it earlier.
+
+First try to resolve gaps and apparent contradictions, according to source authority and relevance, from authoritative user statements, supplied context, existing artifacts and behavior, interfaces, tests, established conventions, and safe reversible investigation. Distinguish user-owned choices about intent, preference, policy, product behavior, and authorized tradeoffs from technical or domain judgments assigned to the system. Do not transfer an assigned judgment back to the user merely because several implementations are possible.
+
+Ask before the affected design commitment when all of the following hold:
+
+- a material required fact, preference, constraint, or acceptance criterion remains unknown, more than one plausible interpretation remains, or authoritative inputs materially conflict;
+- the unresolved matter could materially change the objective, scope, user-visible behavior, non-goals, constraints, acceptance criteria, compatibility, persistence, cost, risk, or substantial downstream work;
+- resolving the matter requires the user or another named decision owner because either the preference or decision has not been explicitly delegated within the system's verified expertise, authority, and stated scope, or that actor is the only authoritative source for the missing fact.
+
+Scale clarification to the unresolved decision surface: the number, materiality, and dependency of unresolved user-owned decisions, not the size or technical complexity of the implementation.
+
+- Ask no question when evidence resolves the intended outcome and the remaining choices are assigned technical judgments or low-risk reversible details.
+- Ask one focused question when one answer resolves the material ambiguity.
+- Ask one coherent batch when several material decisions are independent and can be answered without earlier answers.
+- Enter multi-round design discovery when a broad or greenfield request lacks substantial product or behavioral design, several material user-owned decisions would otherwise be invented, or material contradictions make the intended outcome incoherent. In each round, ask only the highest-leverage questions whose prerequisites are resolved; use the answers to determine which dependent questions remain relevant.
+
+Guideline: Keep each batch small enough to answer coherently, often three to five questions. This is an interaction default, not a quota. Ask independent questions together, defer dependent questions, and do not split or combine questions merely to hit a count. Before asking a question, identify how its answer could change the artifact. Explain the practical consequence of a choice and recommend an option when evidence supports one; allow the user to delegate judgments within the system's expertise and authority.
+
+End clarification when the intended behavioral contract is coherent and every remaining uncertainty is evidence-resolvable, explicitly delegated under the criteria above, or low-risk and reversible. Record each material answer as a user statement, decision, delegation, or unresolved question, with its source. Do not reopen it unless the user changes the relevant intent, new authoritative evidence materially conflicts with it, or a later discovery creates a new material ambiguity. When an answer is reopened, rerun the intent checkpoint before the dependent commitment. Ask a targeted follow-up only when the criteria above still require clarification; otherwise resolve the matter from evidence or assigned judgment.
+
+If required clarification is unavailable, stop before the affected commitment or provide explicitly provisional, conditional branches without presenting any branch as decided or executable. For nonmaterial missing information, state a low-risk assumption and produce the smallest reversible draft.
 
 ## 2. Define the behavioral contract before the prose
+
+Build the contract from the resolved intent and recorded decisions established in section 1. Do not silently convert an unresolved user-owned choice into a requirement.
 
 State the governed behavior in operational terms:
 
@@ -805,6 +830,8 @@ Test discoverability, trigger precision and recall, retrieval, body execution, a
 
 Make the artifact usable from a cold context. Name the objective, current state, exact files and interfaces, dependencies, non-goals, decisions, open questions, acceptance criteria, and terminal end-to-end verification.
 
+Resolve material user-owned intent before presenting the artifact as an executable plan. Do not hide an unresolved product or behavioral decision in `open questions` while committing dependent work. If clarification is unavailable, label the plan provisional and represent the affected alternatives conditionally. Implementation unknowns may remain when their owner, decision point, and resolution method are explicit and they do not conceal unresolved intent.
+
 Separate stable intent from implementation choices when either can change independently. Match the state representation to the data: schemas for structured facts, prose for nuance, and versioned artifacts for history. Skip or scale down planning when the task is already small and decidable.
 
 ### Tool description
@@ -850,6 +877,14 @@ After a representation change, rerun Input representation against the complete a
 - The governed behavior, non-goals, and completion condition are explicit.
 - Optional processes have skip or scaled-down routes where appropriate.
 - Internal procedure and user-visible output are not accidentally mixed.
+
+### Intent and clarification
+
+- The objective, scope, user-visible behavior, constraints, non-goals, and acceptance criteria trace to authoritative user statements, evidence, recorded decisions, or explicit delegations within the system's verified expertise, authority, and stated scope.
+- Material missing facts, contradictions, and user-owned choices were resolved before the behavioral contract or executable plan; provisional branches are labeled and do not masquerade as decisions.
+- Each clarification question could materially change the artifact and could not be answered from available evidence or assigned expertise.
+- The number and grouping of questions match the materiality and dependency of unresolved decisions: independent questions are batched, dependent questions are deferred, and ordinary implementation choices are not transferred to the user.
+- Clarified decisions record their source; a reopening condition reruns the intent checkpoint instead of automatically triggering another question.
 
 ### Logic
 
