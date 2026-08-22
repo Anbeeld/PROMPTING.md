@@ -2,11 +2,13 @@
 
 Apply this section to input the model receives. Do not transfer it mechanically to the format of the model's answer, literal task data, or a source file whose loader requires particular syntax. Richer markup in an authoring or reference source is a format choice; warrant it separately for any markup that reaches the model.
 
+Each optional syntax class receives one of five treatments: preserve as required interface syntax, keep as information-bearing structure, replace with a simpler carrier, remove, or test on the deployed configuration before adopting.
+
 Use semantic plain text as the portable baseline for AI-facing prose: short descriptive labels, stable line boundaries, one independent rule or record per line, and only the syntax that carries a real relation or satisfies an interface.
 
 ### Preserve interface syntax
 
-Preserve native message roles, model control tokens, parsed metadata and frontmatter, import directives, tool and schema definitions, and every other token consumed by the API, loader, parser, or harness. Use typed role fields instead of headings that merely say `System` or `Developer`.
+Preserve native message roles, model control tokens, parsed metadata and frontmatter, import directives, tool and schema definitions, and every other token consumed by the API, loader, parser, or harness. Use typed role fields instead of headings that merely say `System` or `Developer`, and instead of fabricated multi-turn transcripts embedded in a single message.
 
 Preserve source material verbatim when its syntax is part of the task. Removing Markdown from a Markdown review, normalizing whitespace in a document-structure task, or rewriting code and data while simplifying the surrounding prompt changes the input rather than its presentation.
 
@@ -14,7 +16,7 @@ Preserve source material verbatim when its syntax is part of the task. Removing 
 
 Keep labels, line boundaries, order, precedence, exact literals, source boundaries, and stable identifiers when they make a task relation recoverable. Use numbering for sequence, precedence, or cross-reference, not decoration.
 
-Treat soft wrapping inside one paragraph as source presentation, not as an information-bearing line boundary. Never insert a wrap inside an exact literal. If source wrapping reaches the model, require a loader, literal-data, information-structure, or matched-evaluation warrant; otherwise remove it from the rendered input.
+Guideline: Treat soft wrapping inside one paragraph as source presentation, not as an information-bearing line boundary. Never insert a wrap inside an exact literal. Where source wrapping reaches the model, a loader, literal-data, information-structure, or matched-evaluation justification warrants keeping it; otherwise remove it from the rendered input.
 
 Keep a table when the data is genuinely rectangular, every row follows the same schema, and the task depends on row-column relations. Treat the table notation as a separate choice. A Markdown pipe table is not the automatic default.
 
@@ -22,7 +24,7 @@ Keep a table when the data is genuinely rectangular, every row follows the same 
 
 Remove or simplify syntax that serves only visual presentation unless the deployed configuration has earned it through evaluation. Common candidates include decorative heading hashes, bold or capital letters used as control, italics or strikethrough, horizontal rules, ornamental blockquotes, repeated punctuation, deep list nesting, redundant bullets, alignment spaces, tabs, repeated blank lines, link markup whose label adds no meaning, comments intended to be hidden, and fences around ordinary prose.
 
-Replace prose-heavy policy tables with repeated labeled records such as `Condition`, `Action`, and `Exception`. Replace arbitrary JSON or YAML wrappers around prose with labeled text. Retain serialization when the data is natively structured or a parser validates it.
+Replace prose-heavy policy tables with repeated labeled records such as `Condition`, `Action`, and `Exception`. Keep key-value records when names and values are genuinely paired. Replace arbitrary JSON or YAML wrappers around prose with labeled text. Retain serialization when the data is natively structured or a parser validates it.
 
 When only provenance or retrieval matters, prefer an explicit `Source` field over link markup whose label duplicates the address. Keep a descriptive link when its label carries needed meaning or the harness resolves it as an interface.
 

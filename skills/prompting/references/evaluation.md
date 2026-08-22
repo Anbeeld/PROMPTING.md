@@ -2,7 +2,9 @@
 
 Every material instruction needs a success criterion. Build the smallest useful baseline before writing extensive guidance.
 
-The minimum suite must include, as applicable:
+This orders evaluation relative to optimizing an existing system; it does not gate creating a first artifact. From scratch: build the smallest complete version, then design its evaluation and refine (sections 18 and 19).
+
+The minimum suite includes, as applicable:
 
 - ordinary representative successes;
 - each independently testable instruction exercised alone and in realistic combinations;
@@ -29,7 +31,7 @@ Run multiple trials when behavior is stochastic. Distinguish:
 
 When comparing variants, declare the smallest practically meaningful difference before the run. Report absolute results with uncertainty, not only relative improvements, and account for repeated comparisons when many renderings, markers, placements, or prompts are searched.
 
-Use deterministic graders for objective properties. Calibrate model graders against humans. Use human judgment for qualities that resist exact checks. A new label or agent role does not make an evaluator independent when it uses the same model, source set, and blind spots.
+Use deterministic graders for objective properties. Calibrate model graders against humans. Use human judgment for qualities that resist exact checks. A new label or agent role does not make an evaluator independent when it uses the same model, source set, lineage, and blind spots.
 
 Inspect trajectories when a good final answer can hide unsafe, wasteful, or unauthorized actions. Count every scorable opportunity, not only remembered violations. Record compliant, failed, unscorable, and no-opportunity cases separately.
 
@@ -44,7 +46,8 @@ Measure the real need:
 - exception, order, fallback, and approval accuracy;
 - latency, tokens, total cost, and human review time;
 - semantic state transitions and repeated no-progress intentions;
-- reviewer comprehension and disagreement.
+- reviewer comprehension and disagreement;
+- user satisfaction, reported separately and never used as the sole success measure.
 
 Keep the task set, grader, and configuration stable during a controlled batch. Do not edit the artifact mid-run. For a syntax test, also freeze semantic content, line structure unless it is the tested variable, roles, answer contract, parser, and constrained decoding. Randomize variant and task order when cache warmth or sequence could bias the comparison. Separate immediate same-context execution, fresh-session retention, and transfer to another model or harness.
 

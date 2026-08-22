@@ -32,7 +32,7 @@ Do not assume reasons always help or always distract. Compare a direct rule, a r
 
 ### Examples
 
-Use an example when output shape, interaction style, abstraction level, or a decision boundary remains ambiguous after a concise rule. A useful example is correct, representative, separated from instructions, and safe to imitate.
+Begin with no example or a small set. Add an example when output shape, interaction style, abstraction level, or a decision boundary remains ambiguous after a concise rule. A useful example is correct, representative, separated from instructions, and safe to imitate.
 
 Treat examples as a dataset:
 
@@ -51,7 +51,7 @@ Avoid nested exceptions, double negation, and unclear scope. Test affirmative, n
 
 ### Emphasis
 
-Use ordinary wording by default. Increase intensity only to repair an observed miss, then test over-triggering and false refusal on every supported model tier.
+Use ordinary wording by default. Increase intensity only to repair an observed miss, then test over-triggering and false refusal on the supported model tiers.
 
 Capitalization, tags, headings, position, and repetition are not universal compliance levers.
 

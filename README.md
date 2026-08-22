@@ -25,7 +25,7 @@ One simple workflow that works well is to request the first complete draft, then
 
 ### 2. As a skill in an agent harness
 
-Use the packaged skill in [/skills/prompting](skills/prompting/) with tools that support skills: Claude Code, Codex, Cursor, OpenCode, and others. The skill loads on demand when the agent is doing writing, so it costs almost no context until needed.
+Use the packaged skill in [/skills/prompting](skills/prompting/) with tools that support skills: Claude Code, Codex, Cursor, OpenCode, and others. The skill is loaded on demand when the agent is doing AI-facing instruction work.
 
 **Installation:** copy the complete [/skills/prompting](skills/prompting/) directory to your global skills folder:
 

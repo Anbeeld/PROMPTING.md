@@ -4,7 +4,7 @@ description: "Design, write, review, audit, debug, revise, compress, or test AI-
 license: MIT
 metadata:
   author: Anbeeld
-  version: '1.0.3'
+  version: '1.1.0'
 ---
 
 # PROMPTING.md ruleset
@@ -109,7 +109,7 @@ Do not force one file format or local runtime policy into every deployment. A ru
 
 ### Resolve material user intent before design
 
-After initial evidence gathering and before defining the behavioral contract, drafting an instruction, or writing a plan or specification, run an intent checkpoint. Determine whether authoritative user statements and available evidence establish a coherent objective, scope, user-visible behavior, non-goals, constraints, acceptance criteria, and authorized tradeoffs at the altitude required by the requested artifact. If ambiguity prevents useful investigation or affects authority, authorization, or safety, clarify it earlier.
+After initial evidence gathering and before defining the behavioral contract, drafting an instruction, or writing a plan or specification, run an intent checkpoint scaled to the requested scope. For a narrow revision of an artifact whose intent is already recorded, verify the recorded decisions and proceed instead of rerunning discovery. Determine whether authoritative user statements and available evidence establish a coherent objective, scope, user-visible behavior, non-goals, constraints, acceptance criteria, and authorized tradeoffs at the level of specificity the requested artifact requires. If ambiguity prevents useful investigation or affects authority, authorization, or safety, clarify it earlier.
 
 First try to resolve gaps and apparent contradictions, according to source authority and relevance, from authoritative user statements, supplied context, existing artifacts and behavior, interfaces, tests, established conventions, and safe reversible investigation. Distinguish user-owned choices about intent, preference, policy, product behavior, and authorized tradeoffs from technical or domain judgments assigned to the system. Do not transfer an assigned judgment back to the user merely because several implementations are possible.
 
@@ -199,7 +199,7 @@ Representation, validation, and maintenance:
 - Parse success mistaken for task success: score loader, parser, schema, and semantic outcomes separately.
 - Presentation syntax with no operational job: remove it or run a matched rendered-input ablation.
 - Stale local policy: recheck the runtime premise, then narrow or remove the policy.
-- Repeated attempted fix: require new evidence and a root-cause diagnosis, or stop.
+- Repeated attempted fix: require new evidence and a root-cause diagnosis, re-decide between prose and runtime control, or stop.
 
 Do not repair a routing failure by expanding the skill body, a permission failure by adding a warning paragraph, a state failure by rewriting one sentence, or a schema failure by asking the model to be more careful.
 
@@ -267,7 +267,7 @@ Do not convert `may` to `will`, `some` to `all`, `prefer` to `must`, `after` to 
 
 Do not invent numeric thresholds solely to make a rule measurable. Use numbers when they represent a real interface, limit, budget, quorum, or acceptance threshold. A countable proxy can be easier to score while becoming a worse requirement.
 
-Put a required action before the event it governs. A late reminder to validate before completion is weaker than validation that must produce a result before the completion transition.
+Put a required action before the event it governs. A check that must produce a result before a completion transition creates observable evidence that a late reminder does not.
 
 Every prohibition that can encounter missing information needs a safe path. `Do not invent` is incomplete when the model does not know whether to inspect, ask, mark unknown, omit, defer, save a draft, or stop.
 
@@ -293,7 +293,7 @@ Verify discovery, nesting, concatenation, precedence, and size limits in the tar
 
 ### Skill or on-demand procedure
 
-Treat discovery metadata and body execution as separate interfaces. Make the description a high-recall router that states what the skill does, when to use it, and enough distinctive positive and negative scope to separate neighbors. Keep the body focused on procedures, decisions, references, scripts, outputs, and failure handling.
+Treat discovery metadata and body execution as separate interfaces. Make the description a high-recall router that states what the skill does, when to use it, and enough distinctive positive and negative scope to separate neighbors. Keep the body focused on procedures, decisions, references, scripts, outputs, and failure handling. State which decision each reference or resource supports so its routing can be tested against that decision.
 
 Test discoverability, trigger precision and recall, retrieval, body execution, and bundled-code security separately. Preserve loader-required metadata exactly; use the semantic plain-text baseline inside the model-facing body unless a tested need justifies richer syntax. A genuinely overlapping skill taxonomy needs an architecture change.
 
@@ -393,7 +393,7 @@ After a representation change, rerun Input representation against the complete a
 - Rare constraints, control operators, and exact identifiers survive compression.
 - Optional detail has a reliable route and a retrieval-failure path.
 - Main-file size is not confused with effective selected load.
-- Control remains explicit; transient work state uses stable fields, identifiers, and deltas.
+- Control remains explicit; where the control-plane and work-plane split is in use (section 13), transient work state uses stable fields, identifiers, and deltas.
 - A human reviewer can reconstruct the intended decision.
 
 ### Input representation
@@ -421,14 +421,17 @@ After a representation change, rerun Input representation against the complete a
 - Opportunity counts and fresh-session tests support any claim of retention.
 - Critical regressions are not hidden by averages.
 - The final report states what ran, the actual results, and what remains unverified.
+- Public, README, changelog, and release claims trace to evaluated versions, tasks, evaluators, and comparators.
 
-If a critical item cannot be satisfied, do not conceal the gap with stronger wording. Report the missing control, information, authority, or evaluation.
+If a critical item cannot be satisfied, do not conceal the gap with stronger wording. Report the missing control, information, authority, or evaluation — in the audit report when auditing at the user's request; otherwise record it internally, per section 23.
 
 ## 23. Delivery contract
 
 When asked to create or revise an AI-facing instruction artifact, the default user-visible deliverable is the artifact or requested outcome in the target product's valid format. Keep the working audit and configuration record internal unless the user asks for it or it changes a decision.
 
-Add concise delivery metadata only when requested or needed for safe use, approval, handoff, or a material limitation. Relevant metadata can include:
+Behavioral-validation obligations apply to claims that an instruction artifact causes behavior. An ordinary answer or completed task is validated by its own checks; do not append efficacy or unverified disclaimers to it.
+
+Add concise delivery metadata only when requested or needed for safe use, approval, handoff, or a limitation that changes a decision the user must make. Relevant metadata can include:
 
 - decision-changing assumptions or unresolved risks;
 - validation performed and its actual results;

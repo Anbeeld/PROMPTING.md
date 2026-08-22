@@ -6,6 +6,8 @@ For complex outputs that often miss material requirements on the first pass, use
 execute -> preserve -> audit -> accept findings -> revise -> verify -> stop
 ```
 
+Run the pipeline over a complete candidate as a whole, not between construction steps of one artifact; do not interleave audit stages into a single build.
+
 ### Execute
 
 Produce the first complete candidate and preserve it. Do not silently replace the object being evaluated.
@@ -56,3 +58,7 @@ Continue a repair loop only while new evidence changes the diagnosis and the nex
 After a change, check dependent rules for duplicate statements, stale references, branch overlap, authority drift, and lost exceptions. Re-run the target and regression suites from a fresh context on the frozen result before calling the change effective.
 
 Fluency, a clean diff, a commit, a checklist, a positive user reaction, or the absence of noticed failures is not a behavioral result. Report what actually ran and what remains unverified.
+
+### Maintenance and versioning
+
+Version the artifact and tie each change to an observed failure or decision in a changelog. Pin model snapshots where reproducibility matters, and record model, harness, tool, and permission versions with results. Re-run the target and regression suites after any model, tool, or permission change, not only after editing prose. Distinguish durable principles from model-specific tuning so a migration can replace the latter without rewriting the former.

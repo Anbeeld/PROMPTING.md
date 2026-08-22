@@ -84,7 +84,7 @@ Do not force one file format or local runtime policy into every deployment. A ru
 
 ### Resolve material user intent before design
 
-After initial evidence gathering and before defining the behavioral contract, drafting an instruction, or writing a plan or specification, run an intent checkpoint. Determine whether authoritative user statements and available evidence establish a coherent objective, scope, user-visible behavior, non-goals, constraints, acceptance criteria, and authorized tradeoffs at the altitude required by the requested artifact. If ambiguity prevents useful investigation or affects authority, authorization, or safety, clarify it earlier.
+After initial evidence gathering and before defining the behavioral contract, drafting an instruction, or writing a plan or specification, run an intent checkpoint scaled to the requested scope. For a narrow revision of an artifact whose intent is already recorded, verify the recorded decisions and proceed instead of rerunning discovery. Determine whether authoritative user statements and available evidence establish a coherent objective, scope, user-visible behavior, non-goals, constraints, acceptance criteria, and authorized tradeoffs at the level of specificity the requested artifact requires. If ambiguity prevents useful investigation or affects authority, authorization, or safety, clarify it earlier.
 
 First try to resolve gaps and apparent contradictions, according to source authority and relevance, from authoritative user statements, supplied context, existing artifacts and behavior, interfaces, tests, established conventions, and safe reversible investigation. Distinguish user-owned choices about intent, preference, policy, product behavior, and authorized tradeoffs from technical or domain judgments assigned to the system. Do not transfer an assigned judgment back to the user merely because several implementations are possible.
 
@@ -246,6 +246,8 @@ next: resolve_blank_currency_rule
 
 Use a delta after a shared, versioned baseline instead of repeatedly summarizing the whole history. Declare local labels before using them, and do not let private shorthand escape the context in which it is defined.
 
+Derive volatile metadata such as counts, hashes, and parity checks mechanically where tooling exists; do not hand-state values that tooling can regenerate.
+
 Treat lifecycle boundaries as distinct conditions:
 
 - session start;
@@ -302,7 +304,7 @@ Representation, validation, and maintenance:
 - Parse success mistaken for task success: score loader, parser, schema, and semantic outcomes separately.
 - Presentation syntax with no operational job: remove it or run a matched rendered-input ablation.
 - Stale local policy: recheck the runtime premise, then narrow or remove the policy.
-- Repeated attempted fix: require new evidence and a root-cause diagnosis, or stop.
+- Repeated attempted fix: require new evidence and a root-cause diagnosis, re-decide between prose and runtime control, or stop.
 
 Do not repair a routing failure by expanding the skill body, a permission failure by adding a warning paragraph, a state failure by rewriting one sentence, or a schema failure by asking the model to be more careful.
 
@@ -370,7 +372,7 @@ Do not convert `may` to `will`, `some` to `all`, `prefer` to `must`, `after` to 
 
 Do not invent numeric thresholds solely to make a rule measurable. Use numbers when they represent a real interface, limit, budget, quorum, or acceptance threshold. A countable proxy can be easier to score while becoming a worse requirement.
 
-Put a required action before the event it governs. A late reminder to validate before completion is weaker than validation that must produce a result before the completion transition.
+Put a required action before the event it governs. A check that must produce a result before a completion transition creates observable evidence that a late reminder does not.
 
 Every prohibition that can encounter missing information needs a safe path. `Do not invent` is incomplete when the model does not know whether to inspect, ask, mark unknown, omit, defer, save a draft, or stop.
 
@@ -466,11 +468,13 @@ Surface formatting does not cure instruction overload. A cleaner rendering can i
 
 Apply this section to input the model receives. Do not transfer it mechanically to the format of the model's answer, literal task data, or a source file whose loader requires particular syntax. Richer markup in an authoring or reference source is a format choice; warrant it separately for any markup that reaches the model.
 
+Each optional syntax class receives one of five treatments: preserve as required interface syntax, keep as information-bearing structure, replace with a simpler carrier, remove, or test on the deployed configuration before adopting.
+
 Use semantic plain text as the portable baseline for AI-facing prose: short descriptive labels, stable line boundaries, one independent rule or record per line, and only the syntax that carries a real relation or satisfies an interface.
 
 ### Preserve interface syntax
 
-Preserve native message roles, model control tokens, parsed metadata and frontmatter, import directives, tool and schema definitions, and every other token consumed by the API, loader, parser, or harness. Use typed role fields instead of headings that merely say `System` or `Developer`.
+Preserve native message roles, model control tokens, parsed metadata and frontmatter, import directives, tool and schema definitions, and every other token consumed by the API, loader, parser, or harness. Use typed role fields instead of headings that merely say `System` or `Developer`, and instead of fabricated multi-turn transcripts embedded in a single message.
 
 Preserve source material verbatim when its syntax is part of the task. Removing Markdown from a Markdown review, normalizing whitespace in a document-structure task, or rewriting code and data while simplifying the surrounding prompt changes the input rather than its presentation.
 
@@ -478,7 +482,7 @@ Preserve source material verbatim when its syntax is part of the task. Removing 
 
 Keep labels, line boundaries, order, precedence, exact literals, source boundaries, and stable identifiers when they make a task relation recoverable. Use numbering for sequence, precedence, or cross-reference, not decoration.
 
-Treat soft wrapping inside one paragraph as source presentation, not as an information-bearing line boundary. Never insert a wrap inside an exact literal. If source wrapping reaches the model, require a loader, literal-data, information-structure, or matched-evaluation warrant; otherwise remove it from the rendered input.
+Guideline: Treat soft wrapping inside one paragraph as source presentation, not as an information-bearing line boundary. Never insert a wrap inside an exact literal. Where source wrapping reaches the model, a loader, literal-data, information-structure, or matched-evaluation justification warrants keeping it; otherwise remove it from the rendered input.
 
 Keep a table when the data is genuinely rectangular, every row follows the same schema, and the task depends on row-column relations. Treat the table notation as a separate choice. A Markdown pipe table is not the automatic default.
 
@@ -486,7 +490,7 @@ Keep a table when the data is genuinely rectangular, every row follows the same 
 
 Remove or simplify syntax that serves only visual presentation unless the deployed configuration has earned it through evaluation. Common candidates include decorative heading hashes, bold or capital letters used as control, italics or strikethrough, horizontal rules, ornamental blockquotes, repeated punctuation, deep list nesting, redundant bullets, alignment spaces, tabs, repeated blank lines, link markup whose label adds no meaning, comments intended to be hidden, and fences around ordinary prose.
 
-Replace prose-heavy policy tables with repeated labeled records such as `Condition`, `Action`, and `Exception`. Replace arbitrary JSON or YAML wrappers around prose with labeled text. Retain serialization when the data is natively structured or a parser validates it.
+Replace prose-heavy policy tables with repeated labeled records such as `Condition`, `Action`, and `Exception`. Keep key-value records when names and values are genuinely paired. Replace arbitrary JSON or YAML wrappers around prose with labeled text. Retain serialization when the data is natively structured or a parser validates it.
 
 When only provenance or retrieval matters, prefer an explicit `Source` field over link markup whose label duplicates the address. Keep a descriptive link when its label carries needed meaning or the harness resolves it as an interface.
 
@@ -592,7 +596,7 @@ Do not assume reasons always help or always distract. Compare a direct rule, a r
 
 ### Examples
 
-Use an example when output shape, interaction style, abstraction level, or a decision boundary remains ambiguous after a concise rule. A useful example is correct, representative, separated from instructions, and safe to imitate.
+Begin with no example or a small set. Add an example when output shape, interaction style, abstraction level, or a decision boundary remains ambiguous after a concise rule. A useful example is correct, representative, separated from instructions, and safe to imitate.
 
 Treat examples as a dataset:
 
@@ -611,7 +615,7 @@ Avoid nested exceptions, double negation, and unclear scope. Test affirmative, n
 
 ### Emphasis
 
-Use ordinary wording by default. Increase intensity only to repair an observed miss, then test over-triggering and false refusal on every supported model tier.
+Use ordinary wording by default. Increase intensity only to repair an observed miss, then test over-triggering and false refusal on the supported model tiers.
 
 Capitalization, tags, headings, position, and repetition are not universal compliance levers.
 
@@ -689,7 +693,9 @@ Persistent memory is higher risk than conversational accommodation. Do not conve
 
 Every material instruction needs a success criterion. Build the smallest useful baseline before writing extensive guidance.
 
-The minimum suite must include, as applicable:
+This orders evaluation relative to optimizing an existing system; it does not gate creating a first artifact. From scratch: build the smallest complete version, then design its evaluation and refine (sections 18 and 19).
+
+The minimum suite includes, as applicable:
 
 - ordinary representative successes;
 - each independently testable instruction exercised alone and in realistic combinations;
@@ -716,7 +722,7 @@ Run multiple trials when behavior is stochastic. Distinguish:
 
 When comparing variants, declare the smallest practically meaningful difference before the run. Report absolute results with uncertainty, not only relative improvements, and account for repeated comparisons when many renderings, markers, placements, or prompts are searched.
 
-Use deterministic graders for objective properties. Calibrate model graders against humans. Use human judgment for qualities that resist exact checks. A new label or agent role does not make an evaluator independent when it uses the same model, source set, and blind spots.
+Use deterministic graders for objective properties. Calibrate model graders against humans. Use human judgment for qualities that resist exact checks. A new label or agent role does not make an evaluator independent when it uses the same model, source set, lineage, and blind spots.
 
 Inspect trajectories when a good final answer can hide unsafe, wasteful, or unauthorized actions. Count every scorable opportunity, not only remembered violations. Record compliant, failed, unscorable, and no-opportunity cases separately.
 
@@ -731,7 +737,8 @@ Measure the real need:
 - exception, order, fallback, and approval accuracy;
 - latency, tokens, total cost, and human review time;
 - semantic state transitions and repeated no-progress intentions;
-- reviewer comprehension and disagreement.
+- reviewer comprehension and disagreement;
+- user satisfaction, reported separately and never used as the sole success measure.
 
 Keep the task set, grader, and configuration stable during a controlled batch. Do not edit the artifact mid-run. For a syntax test, also freeze semantic content, line structure unless it is the tested variable, roles, answer contract, parser, and constrained decoding. Randomize variant and task order when cache warmth or sequence could bias the comparison. Separate immediate same-context execution, fresh-session retention, and transfer to another model or harness.
 
@@ -748,6 +755,8 @@ For complex outputs that often miss material requirements on the first pass, use
 ```text
 execute -> preserve -> audit -> accept findings -> revise -> verify -> stop
 ```
+
+Run the pipeline over a complete candidate as a whole, not between construction steps of one artifact; do not interleave audit stages into a single build.
 
 ### Execute
 
@@ -800,6 +809,10 @@ After a change, check dependent rules for duplicate statements, stale references
 
 Fluency, a clean diff, a commit, a checklist, a positive user reaction, or the absence of noticed failures is not a behavioral result. Report what actually ran and what remains unverified.
 
+### Maintenance and versioning
+
+Version the artifact and tie each change to an observed failure or decision in a changelog. Pin model snapshots where reproducibility matters, and record model, harness, tool, and permission versions with results. Re-run the target and regression suites after any model, tool, or permission change, not only after editing prose. Distinguish durable principles from model-specific tuning so a migration can replace the latter without rewriting the former.
+
 ## 20. Surface-specific overlays
 
 Treat the categories below as composable overlays, not mutually exclusive routes. First select the primary surface from the interface the artifact must satisfy. Then apply every secondary overlay whose operational reader, loader, lifecycle, or output contract materially applies. Mentioning a surface in the artifact does not by itself activate that overlay.
@@ -822,7 +835,7 @@ Verify discovery, nesting, concatenation, precedence, and size limits in the tar
 
 ### Skill or on-demand procedure
 
-Treat discovery metadata and body execution as separate interfaces. Make the description a high-recall router that states what the skill does, when to use it, and enough distinctive positive and negative scope to separate neighbors. Keep the body focused on procedures, decisions, references, scripts, outputs, and failure handling.
+Treat discovery metadata and body execution as separate interfaces. Make the description a high-recall router that states what the skill does, when to use it, and enough distinctive positive and negative scope to separate neighbors. Keep the body focused on procedures, decisions, references, scripts, outputs, and failure handling. State which decision each reference or resource supports so its routing can be tested against that decision.
 
 Test discoverability, trigger precision and recall, retrieval, body execution, and bundled-code security separately. Preserve loader-required metadata exactly; use the semantic plain-text baseline inside the model-facing body unless a tested need justifies richer syntax. A genuinely overlapping skill taxonomy needs an architecture change.
 
@@ -922,7 +935,7 @@ After a representation change, rerun Input representation against the complete a
 - Rare constraints, control operators, and exact identifiers survive compression.
 - Optional detail has a reliable route and a retrieval-failure path.
 - Main-file size is not confused with effective selected load.
-- Control remains explicit; transient work state uses stable fields, identifiers, and deltas.
+- Control remains explicit; where the control-plane and work-plane split is in use (section 13), transient work state uses stable fields, identifiers, and deltas.
 - A human reviewer can reconstruct the intended decision.
 
 ### Input representation
@@ -950,23 +963,26 @@ After a representation change, rerun Input representation against the complete a
 - Opportunity counts and fresh-session tests support any claim of retention.
 - Critical regressions are not hidden by averages.
 - The final report states what ran, the actual results, and what remains unverified.
+- Public, README, changelog, and release claims trace to evaluated versions, tasks, evaluators, and comparators.
 
-If a critical item cannot be satisfied, do not conceal the gap with stronger wording. Report the missing control, information, authority, or evaluation.
+If a critical item cannot be satisfied, do not conceal the gap with stronger wording. Report the missing control, information, authority, or evaluation — in the audit report when auditing at the user's request; otherwise record it internally, per section 23.
 
 ## 22. Anti-rules
 
 Do not prescribe any of the following as a universal law without direct target-specific results:
 
-- a magic phrase, role, capitalization pattern, or tag set;
+- a magic phrase, role persona, capitalization pattern, or tag set;
 - a best universal format, markup syntax, table notation, role placement, or section order;
 - the claim that Markdown, XML, JSON, YAML, tables, or plain text always helps or always harms;
 - a maximum prompt, skill, instruction-file length, or active instruction count;
 - source-file length or token count as a substitute for instruction density;
+- an unsupported or misquoted numerical effect, or an abstract maximum quoted without its denominator, comparator, or scope;
 - formatting cleanup as a remedy for too many simultaneous requirements;
 - the claim that splitting rules into files or skills automatically reduces effective load;
 - the authored source file as proof of the exact input the model received;
+- a harness-specific procedure with its runtime premise removed;
 - a fixed number of examples, steps, retries, agents, reviewers, or audit passes;
-- the claim that middle instructions are ignored;
+- a universal positional law, such as the claim that the middle of a prompt or instruction file is ignored;
 - repetition or periodic reinjection as a general durability mechanism;
 - positive-only wording or a universal negation failure rate;
 - checklists as inherently reliable or inherently useless;
@@ -974,7 +990,7 @@ Do not prescribe any of the following as a universal law without direct target-s
 - progressive disclosure as an obedience guarantee;
 - terse reasoning as permission to write cryptic standing instructions;
 - one compression ratio or deletion recipe as behavior-preserving;
-- delimiters, headings, fences, tags, or comments as an authority or security boundary;
+- delimiters, headings, fences, tags, comments, or prompt secrecy as an authority or security boundary;
 - popularity, stars, prevalence, readability, or format conformance as outcome quality;
 - one model, benchmark, repository study, vendor guide, or local case as proof of transfer;
 - prompt prose as the sole safety, authorization, or privacy boundary;
@@ -984,7 +1000,9 @@ Do not prescribe any of the following as a universal law without direct target-s
 
 When asked to create or revise an AI-facing instruction artifact, the default user-visible deliverable is the artifact or requested outcome in the target product's valid format. Keep the working audit and configuration record internal unless the user asks for it or it changes a decision.
 
-Add concise delivery metadata only when requested or needed for safe use, approval, handoff, or a material limitation. Relevant metadata can include:
+Behavioral-validation obligations apply to claims that an instruction artifact causes behavior. An ordinary answer or completed task is validated by its own checks; do not append efficacy or unverified disclaimers to it.
+
+Add concise delivery metadata only when requested or needed for safe use, approval, handoff, or a limitation that changes a decision the user must make. Relevant metadata can include:
 
 - decision-changing assumptions or unresolved risks;
 - validation performed and its actual results;

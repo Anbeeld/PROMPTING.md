@@ -53,6 +53,8 @@ next: resolve_blank_currency_rule
 
 Use a delta after a shared, versioned baseline instead of repeatedly summarizing the whole history. Declare local labels before using them, and do not let private shorthand escape the context in which it is defined.
 
+Derive volatile metadata such as counts, hashes, and parity checks mechanically where tooling exists; do not hand-state values that tooling can regenerate.
+
 Treat lifecycle boundaries as distinct conditions:
 
 - session start;
