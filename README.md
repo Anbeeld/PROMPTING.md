@@ -4,6 +4,8 @@ A ruleset for writing text that an AI model is expected to act on: system and de
 
 It treats prompting as configuration engineering. A clear sentence is not enough when the wrong source can override it, two routes match the same task, or a prohibition has no safe fallback. The ruleset was developed from external research on instruction design and model behavior, together with practical examples from multiple projects.
 
+[![Support my work](https://anbeeld.com/images/support.jpg)](https://anbeeld.com/support)
+
 ## What it does
 
 - Define the target configuration and observable behavior before drafting instructions.
