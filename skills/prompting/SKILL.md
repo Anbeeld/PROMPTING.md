@@ -4,7 +4,7 @@ description: "Design, write, review, audit, debug, revise, compress, or test AI-
 license: MIT
 metadata:
   author: Anbeeld
-  version: '1.1.0'
+  version: '1.2.0'
 ---
 
 # PROMPTING.md ruleset
@@ -80,8 +80,8 @@ The sections not reproduced below live in `references/`. Numbering is the standa
 - Read `references/input-representation.md` (section 12) when the artifact's markup, formatting, roles, or rendered messages are in question.
 - Read `references/compression.md` (section 13) before shortening a durable instruction, context packet, handoff, or state record.
 - Read `references/tools-and-security.md` (sections 15 and 16) when defining tool interfaces, permissions, secrets, privacy, or untrusted-content defenses.
-- Read `references/evaluation.md` (section 17) when designing behavioral tests, baselines, graders, or comparisons.
-- Read `references/revision.md` (sections 18 and 19) when running an audit and repair pipeline or revising from an observed failure.
+- Read `references/evaluation.md` (section 17) for behavioral tests, baselines, graders, comparisons, and migrations across models, harnesses, languages, or visual formats.
+- Read `references/revision.md` (sections 18 and 19) when running an audit and repair pipeline, revising from an observed failure, or deciding which local practices to retain.
 - Read `references/anti-rules.md` (section 22) before adopting any prompting convention as a universal law.
 
 ## 1. Establish the target configuration
@@ -111,7 +111,9 @@ Do not force one file format or local runtime policy into every deployment. A ru
 
 After initial evidence gathering and before defining the behavioral contract, drafting an instruction, or writing a plan or specification, run an intent checkpoint scaled to the requested scope. For a narrow revision of an artifact whose intent is already recorded, verify the recorded decisions and proceed instead of rerunning discovery. Determine whether authoritative user statements and available evidence establish a coherent objective, scope, user-visible behavior, non-goals, constraints, acceptance criteria, and authorized tradeoffs at the level of specificity the requested artifact requires. If ambiguity prevents useful investigation or affects authority, authorization, or safety, clarify it earlier.
 
-First try to resolve gaps and apparent contradictions, according to source authority and relevance, from authoritative user statements, supplied context, existing artifacts and behavior, interfaces, tests, established conventions, and safe reversible investigation. Distinguish user-owned choices about intent, preference, policy, product behavior, and authorized tradeoffs from technical or domain judgments assigned to the system. Do not transfer an assigned judgment back to the user merely because several implementations are possible.
+Clear wording can leave a consequential choice open. A contextual reference can identify a settled decision. Before asking, inspect the smallest set of authorized sources that could resolve the gap or contradiction. Check the target's identity, the evidence's freshness, and each source's authority for the decision. Consider user statements, supplied context, existing artifacts and behavior, interfaces, tests, established conventions, and safe reversible investigation.
+
+Distinguish user-owned choices about intent, preference, policy, product behavior, and authorized tradeoffs from technical or domain judgments assigned to the system. Do not transfer an assigned judgment back to the user merely because several implementations are possible.
 
 Ask before the affected design commitment when all of the following hold:
 
@@ -121,7 +123,7 @@ Ask before the affected design commitment when all of the following hold:
 
 Scale clarification to the unresolved decision surface: the number, materiality, and dependency of unresolved user-owned decisions, not the size or technical complexity of the implementation.
 
-- Ask no question when evidence resolves the intended outcome and the remaining choices are assigned technical judgments or low-risk reversible details.
+- Ask no clarification question when evidence resolves the intended outcome and the remaining choices are assigned technical judgments or low-risk reversible details.
 - Ask one focused question when one answer resolves the material ambiguity.
 - Ask one coherent batch when several material decisions are independent and can be answered without earlier answers.
 - Enter multi-round design discovery when a broad or greenfield request lacks substantial product or behavioral design, several material user-owned decisions would otherwise be invented, or material contradictions make the intended outcome incoherent. In each round, ask only the highest-leverage questions whose prerequisites are resolved; use the answers to determine which dependent questions remain relevant.
@@ -131,6 +133,8 @@ Guideline: Keep each batch small enough to answer coherently, often three to fiv
 End clarification when the intended behavioral contract is coherent and every remaining uncertainty is evidence-resolvable, explicitly delegated under the criteria above, or low-risk and reversible. Record each material answer as a user statement, decision, delegation, or unresolved question, with its source. Do not reopen it unless the user changes the relevant intent, new authoritative evidence materially conflicts with it, or a later discovery creates a new material ambiguity. When an answer is reopened, rerun the intent checkpoint before the dependent commitment. Ask a targeted follow-up only when the criteria above still require clarification; otherwise resolve the matter from evidence or assigned judgment.
 
 If required clarification is unavailable, stop before the affected commitment or provide explicitly provisional, conditional branches without presenting any branch as decided or executable. For nonmaterial missing information, state a low-risk assumption and produce the smallest reversible draft.
+
+Check factual support and permission separately, even after a choice is settled. Give reasoned judgments and recommendations from available evidence without waiting for behavioral tests. Limit factual claims to what the evidence supports. Claim a demonstrated behavioral effect only when results establish it. Where a gap matters, say what remains unknown and what evidence would resolve it. Withhold unauthorized actions and seek approval from the authorized actor when appropriate. A preference or silence alone grants no permission. Continue independent, authorized work and deliver useful supported portions.
 
 ## 2. Define the behavioral contract before the prose
 

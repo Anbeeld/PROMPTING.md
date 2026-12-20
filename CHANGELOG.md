@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0
+
+- Separated unresolved decisions, unsupported claims, and missing permission so independent work can proceed safely.
+- Added paired checks for clarification, skill discovery, handoffs, tool use, and repair. Evaluation now tracks required actions alongside outcomes and separates repeated trials from wording changes.
+- Added migration comparisons for models, runtimes, languages, and visual inputs, including a check against the original deployment before switching.
+- Distinguished reasons to retain a local practice from evidence of causation or transfer.
+
 ## v1.1.0
 
 - Added a narrow-revision scale-down to the intent checkpoint: recorded intent is verified instead of rerunning discovery, and "altitude" is now phrased self-containedly.

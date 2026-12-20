@@ -61,4 +61,6 @@ Fluency, a clean diff, a commit, a checklist, a positive user reaction, or the a
 
 ### Maintenance and versioning
 
+Retain practices confirmed by the responsible owner within their original scope. Preserve the motivating failures as regression cases. Reassess the affected choice when its premises change, a local regression recurs, or its cost becomes unacceptable. Owner confirmation supports a local decision. Claims about which edit caused an improvement or whether it transfers require separate evidence.
+
 Version the artifact and tie each change to an observed failure or decision in a changelog. Pin model snapshots where reproducibility matters, and record model, harness, tool, and permission versions with results. Re-run the target and regression suites after any model, tool, or permission change, not only after editing prose. Distinguish durable principles from model-specific tuning so a migration can replace the latter without rewriting the former.
